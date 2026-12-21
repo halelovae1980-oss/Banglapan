@@ -1,82 +1,432 @@
 
+/* ===== ОСНОВНЫЕ НАСТРОЙКИ ===== */
+
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    background: #171923;
-    color: #ffffff;
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 25px 18px;
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea, #764ba2, #ed6ea0);
+    background-size: 200% 200%;
+    animation: gradient 10s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #333;
 }
+
+/* ===== ФОН ===== */
+
+@keyframes gradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ===== КОНТЕЙНЕР ===== */
 
 .container {
+    width: 100%;
     max-width: 600px;
-    margin: 0 auto;
+    text-align: center;
 }
 
-h1 {
-    color: #8b9cff;
-    font-size: 34px;
-    margin-bottom: 8px;
-}
+/* ===== ЗАГОЛОВОК ===== */
 
-p {
-    color: #aab0c0;
-    font-size: 15px;
+.header {
+    color: white;
     margin-bottom: 25px;
 }
 
-h2 {
-    font-size: 23px;
-    margin-top: 35px;
+.header h1 {
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
-.note-input {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-input, textarea {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #363b4d;
-    border-radius: 10px;
-    background: #222635;
-    color: white;
+.header p {
+    margin-top: 8px;
     font-size: 16px;
-    outline: none;
+    opacity: 0.9;
 }
 
-textarea {
-    min-height: 120px;
-    resize: vertical;
-    font-family: Arial, sans-serif;
+/* ===== ИГРОВАЯ КАРТОЧКА ===== */
+
+.quiz {
+    background: white;
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
 }
 
-input:focus, textarea:focus {
-    border-color: #8b9cff;
+.screen {
+    animation: appear 0.4s ease;
 }
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== ТЕКСТ ===== */
+
+.screen h2 {
+    font-size: 25px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.screen p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+/* ===== КНОПКИ ===== */
 
 button {
-    background: #7185ee;
-    color: white;
     border: none;
-    border-radius: 10px;
-    padding: 14px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 14px 30px;
     font-size: 16px;
     font-weight: bold;
-    cursor: pointer;
+    border-radius: 12px;
+   
+/* ===== МЕНЮ НАСТРОЕК ===== */
+
+.setting-title {
+    text-align: left;
+    font-size: 16px;
+    margin: 25px 0 12px;
+    color: #51458a;
+}
+
+.region-grid,
+.difficulty-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.choice-btn {
+    background: #f4f2ff;
+    color: #51458a;
+    border: 2px solid transparent;
+    padding: 13px 7px;
+    font-size: 13px;
+    border-radius: 12px;
+    min-height: 50px;
+}
+
+.choice-btn:hover {
+    background: #e8e3ff;
+    box-shadow: none;
+    transform: translateY(-2px);
+}
+
+.choice-btn.selected {
+    background: #e5ddff;
+    border-color: #8064da;
+    color: #5638a8;
+}
+
+.game-settings {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f7f5ff;
+    padding: 15px;
+    border-radius: 12px;
+    margin: 22px 0;
+    color: #51458a;
+    font-size: 14px;
+}
+
+.game-settings strong {
+    font-size: 20px;
+    color: #8064da;
+}
+
+.settings-info {
+    font-size: 12px;
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+/* ===== КНОПКИ ФЛАГОВ ===== */
+
+.answer-flag {
+    width: 100%;
+    max-width: 130px;
+    height: 65px;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+}
+
+.answer-btn:has(.answer-flag) {
+    min-height: 95px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
+
+@media (max-width: 480px) {
+    .region-grid,
+    .difficulty-grid {
+        gap: 7px;
+    }
+
+    .choice-btn {
+        font-size: 12px;
+        padding: 10px 4px;
+    }
+}
+ cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(102, 126, 234, 0.4);
 }
 
 button:active {
-    background: #586bd0;
+    transform: scale(0.97);
 }
 
-#notesList {
+/* ===== ИНФОРМАЦИЯ ОБ ИГРЕ ===== */
+
+.quiz-info {
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+/* ===== ПРОГРЕСС ===== */
+
+.progress-bar {
+    width: 100%;
+    height: 9px;
+    background: #eee;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+#progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #667eea, #ed6ea0);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* ===== ФЛАГ ===== */
+
+#flag-container {
+    background: #f7f7ff;
+    border-radius: 18px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+#flag {
+    width: 100%;
+    max-width: 280px;
+    height: 170px;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+}
+
+/* ===== ВАРИАНТЫ ОТВЕТОВ ===== */
+
+.answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 12px;
+    margin-top: 20px;
+}
+
+.answer-btn {
+    background: #f0efff;
+    color: #51458a;
+    border: 2px solid transparent;
+    padding: 15px 10px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.answer-btn:hover {
+    background: #e3dfff;
+    border-color: #8b78e8;
+    box-shadow: none;
+    transform: translateY(-2px);
+}
+
+.answer-btn.correct {
+    background: #d6f8e5;
+    border-color: #36c982;
+    color: #16834d;
+}
+
+.answer-btn.wrong {
+    background: #ffe0e0;
+    border-color: #f16b6b;
+    color: #c03939;
+}
+
+.answer-btn:disabled {
+    cursor: default;
+    transform: none;
+    opacity: 1;
+}
+
+/* ===== ОБРАТНАЯ СВЯЗЬ ===== */
+
+#feedback {
+    font-weight: bold;
+    margin-top: 18px;
+    min-height: 22px;
+}
+
+/* ===== РЕЗУЛЬТАТЫ ===== */
+
+#final-score {
+    font-size: 20px;
+    font-weight: bold;
+    color: #764ba2;
+}
+
+/* ===== СКРЫТИЕ ЭЛЕМЕНТОВ ===== */
+
+.hidden {
+    display: none !important;
+}
+
+/* ===== ПОДВАЛ ===== */
+
+footer {
+    color: white;
+    margin-top: 20px;
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+/* ===== МОБИЛЬНАЯ ВЕРСИЯ ===== */
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 32px;
+    }
+
+    .quiz {
+        padding: 22px 16px;
+    }
+
+    .screen h2 {
+        font-size: 21px;
+    }
+
+    .answers {
+        gap: 8px;
+    }
+
+    .answer-btn {
+        font-size: 13px;
+        padding: 13px 5px;
+    }
+
+    #flag {
+        height: 140px;
+    }
+}
+
+/* ===== ФЛАГИ В ВАРИАНТАХ ОТВЕТА ===== */
+
+.answer-flag {
+    width: 100%;
+    max-width: 130px;
+    height: 65px;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+}
+
+.answer-btn:has(.answer-flag) {
+    min-height: 95px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.answer-btn:has(.answer-flag):hover {
+    background: #e3dfff;
+}
+
+/* ===== ИСПРАВЛЕНИЕ СЕТКИ НАСТРОЕК ===== */
+
+.region-grid,
+.difficulty-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+}
+
+.choice-btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 58px;
+    padding: 10px 5px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.3;
+    border-radius: 14px;
+    white-space: normal;
+}
+
+/* ===== ОТСТУПЫ ===== */
+
+.setting-title {
+    margin: 25px 0 12px;
+}
+
+.region-grid + .setting-title {
+    margin-top: 25px;
+}
+
+/* ===== МОБИЛЬНАЯ ВЕРСИЯ ===== */
+
+@media (max-width: 380px) {
+    .choice-btn {
+        font-size: 12px;
+        min-height: 54px;
+    }
 }

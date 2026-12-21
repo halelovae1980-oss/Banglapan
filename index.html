@@ -4,31 +4,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NoteBox</title>
+    <title>FLAG QUIZ</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="container">
-        <h1>NoteBox</h1>
-        <p>Твои заметки в одном месте.</p>
 
-        <div class="note-input">
-            <input type="text" id="noteTitle" placeholder="Название заметки">
-            <textarea id="noteText" placeholder="Напиши что-нибудь..."></textarea>
-            <button id="addNote">Добавить заметку</button>
-        </div>
+        <header class="header">
+            <h1>🌍 FLAG QUIZ</h1>
+            <p>Проверь свои знания флагов мира!</p>
+        </header>
 
-        <h2>Мои заметки</h2>
-      <input
-    type="text"
-    id="searchInput"
-    placeholder="Поиск заметок..."
->
-        <div id="notesList"></div>
+        <main class="quiz">
+
+            
+<div id="start-screen" class="screen">
+    <h2>Настрой свою игру 🌍</h2>
+    <p>Выбери регион и сложность</p>
+
+    <h3 class="setting-title">Выбери регион</h3>
+
+    <div class="region-grid">
+        <button class="choice-btn selected" data-region="eurasia">🌏 Евразия</button>
+        <button class="choice-btn" data-region="north-america">🌎 Северная Америка</button>
+        <button class="choice-btn" data-region="south-america">🌎 Южная Америка</button>
+        <button class="choice-btn" data-region="oceania">🌊 Океания</button>
+        <button class="choice-btn" data-region="africa">🌍 Африка</button>
+        <button class="choice-btn" data-region="mixed">🌐 Смешанный</button>
+    </div>
+
+    <h3 class="setting-title">Сложность</h3>
+
+    <div class="difficulty-grid">
+        <button class="choice-btn selected" data-difficulty="easy">🟢 Лёгкая</button>
+        <button class="choice-btn" data-difficulty="medium">🟡 Средняя</button>
+        <button class="choice-btn" data-difficulty="hard">🔴 Сложная</button>
+        <button class="choice-btn" data-difficulty="mixed">🟣 Смешанная</button>
+    </div>
+
+    <div class="game-settings">
+        <span>Количество вопросов</span>
+        <strong id="question-count">25</strong>
+    </div>
+
+    <button id="start-btn">Начать игру 🚀</button>
+    <p id="settings-info" class="settings-info"></p>
+</div>
+
+
+            <div id="quiz-screen" class="screen hidden">
+                <div class="quiz-info">
+                    <span id="question-number">Вопрос 1 / 25</span>
+                    <span id="score">Счёт: 0</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div id="progress"></div>
+                </div>
+
+                <h2 id="question">Какая это страна?</h2>
+
+                <div id="flag-container">
+                    <img id="flag" src="" alt="Флаг страны">
+                </div>
+
+                <div id="answers" class="answers"></div>
+
+                <p id="feedback"></p>
+
+                <button id="next-btn" class="hidden">
+                    Следующий вопрос
+                </button>
+            </div>
+
+            <div id="result-screen" class="screen hidden">
+                <h2>Игра окончена!</h2>
+                <p id="final-score"></p>
+                <button id="restart-btn">Играть снова</button>
+            </div>
+
+        </main>
+
+        <footer>
+            <p>FLAG QUIZ © 2026</p>
+        </footer>
+
     </div>
 
     <script src="script.js"></script>
 </body>
 </html>
-
