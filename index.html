@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoteBox</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>NoteBox</h1>
+        <p>Твои заметки в одном месте.</p>
+
+        <div class="note-input">
+            <input type="text" id="noteTitle" placeholder="Название заметки">
+            <textarea id="noteText" placeholder="Напиши что-нибудь..."></textarea>
+            <button id="addNote">Добавить заметку</button>
+        </div>
+
+        <h2>Мои заметки</h2>
+      <input
+    type="text"
+    id="searchInput"
+    placeholder="Поиск заметок..."
+>
+        <div id="notesList"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
